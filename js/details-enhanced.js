@@ -107,6 +107,18 @@
     return container;
   }
 
+  function appendDetail(container, className, label, value) {
+    const detail = document.createElement("div");
+    detail.className = className;
+    const heading = document.createElement("span");
+    heading.textContent = label;
+    const text = document.createElement("strong");
+    text.textContent = value;
+    detail.append(heading, text);
+    container.append(detail);
+    return detail;
+  }
+
   function renderTmdbExtraDetails(item) {
     const container =
       createExtraDetails();
@@ -121,95 +133,33 @@
         ? item.originalTitle
         : null;
 
-    container.innerHTML = `
-      <div class="details-extra__grid">
+    const grid = document.createElement("div");
+    grid.className = "details-extra__grid";
+    const fields = [
+      ["Tipo", getMediaLabel(item)],
+      ["Lançamento", formatDate(item.releaseDate)],
+      ["Nota TMDB", `⭐ ${formatRating(item.rating)}`],
+      ["Avaliações", formatNumber(item.voteCount)],
+      ["Popularidade", formatNumber(item.popularity)],
+      ["Gêneros", getGenres(item)]
+    ];
+    for (const [label, value] of fields) {
+      appendDetail(grid, "details-extra__item", label, value);
+    }
+    container.append(grid);
 
-        <div class="details-extra__item">
-          <span>Tipo</span>
-          <strong>
-            ${getMediaLabel(item)}
-          </strong>
-        </div>
+    if (originalTitle) {
+      appendDetail(container, "details-extra__original", "Título original", originalTitle);
+    }
 
-        <div class="details-extra__item">
-          <span>Lançamento</span>
-          <strong>
-            ${formatDate(item.releaseDate)}
-          </strong>
-        </div>
-
-        <div class="details-extra__item">
-          <span>Nota TMDB</span>
-          <strong>
-            ⭐ ${formatRating(item.rating)}
-          </strong>
-        </div>
-
-        <div class="details-extra__item">
-          <span>Avaliações</span>
-          <strong>
-            ${formatNumber(item.voteCount)}
-          </strong>
-        </div>
-
-        <div class="details-extra__item">
-          <span>Popularidade</span>
-          <strong>
-            ${formatNumber(item.popularity)}
-          </strong>
-        </div>
-
-        <div class="details-extra__item">
-          <span>Gêneros</span>
-          <strong>
-            ${getGenres(item)}
-          </strong>
-        </div>
-
-      </div>
-
-      ${
-        originalTitle
-          ? `
-            <div class="details-extra__original">
-              <span>
-                Título original
-              </span>
-
-              <strong>
-                ${originalTitle}
-              </strong>
-            </div>
-          `
-          : ""
+    if (item.trailerName) {
+      const trailer = appendDetail(container, "details-extra__trailer", "Trailer disponível", item.trailerName);
+      if (item.trailerOfficial) {
+        const badge = document.createElement("small");
+        badge.textContent = "✓ Trailer oficial";
+        trailer.append(badge);
       }
-
-      ${
-        item.trailerName
-          ? `
-            <div class="details-extra__trailer">
-              <span>
-                Trailer disponível
-              </span>
-
-              <strong>
-                ${item.trailerName}
-              </strong>
-
-              ${
-                item.trailerOfficial
-                  ? `
-                    <small>
-                      ✓ Trailer oficial
-                    </small>
-                  `
-                  : ""
-              }
-            </div>
-          `
-          : ""
-      }
-    `;
+    }
   }
 
   function renderLocalExtraDetails(item) {

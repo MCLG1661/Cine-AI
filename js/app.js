@@ -1111,6 +1111,14 @@ function renderLocalHero(item) {
     "local";
 }
 
+function renderTextSpans(container, values) {
+  container.replaceChildren(...values.map(value => {
+    const span = document.createElement("span");
+    span.textContent = value;
+    return span;
+  }));
+}
+
 function renderTmdbHero(item) {
   const image =
     item.backdrop ||
@@ -1152,28 +1160,12 @@ function renderTmdbHero(item) {
   heroTitle.textContent =
     item.title;
 
-  heroMeta.innerHTML = `
-    <span>
-      ${getYearFromDate(
-        item.releaseDate
-      )}
-    </span>
-
-    <span>
-      ${getTmdbGenres(
-        item
-      )}
-    </span>
-
-    <span>
-      ⭐ ${item.rating}
-    </span>
-
-    <span>
-      ${item.voteCount || 0}
-      avaliações
-    </span>
-  `;
+  renderTextSpans(heroMeta, [
+    getYearFromDate(item.releaseDate),
+    getTmdbGenres(item),
+    `⭐ ${item.rating}`,
+    `${item.voteCount || 0} avaliações`
+  ]);
 
   heroDescription.textContent =
     item.description ||
@@ -1607,153 +1599,65 @@ function createTmdbMovieCard(item) {
     mediaType;
 
   article.innerHTML = `
-    <div
-      class="movie-card__poster"
-      style='background: ${background};'
-    >
-
-      <div
-        class="movie-card__poster-top"
-      >
-
-        <span
-          class="movie-type-badge"
-        >
-          ${
-            mediaType === "tv"
-              ? "Série • TMDB"
-              : "Filme • TMDB"
-          }
-        </span>
-
-        <span
-          class="movie-rating-badge"
-        >
-          ★ ${item.rating}
-        </span>
-
+    <div class="movie-card__poster">
+      <div class="movie-card__poster-top">
+        <span class="movie-type-badge"></span>
+        <span class="movie-rating-badge"></span>
       </div>
-
-      <div
-        class="movie-card__poster-bottom"
-      >
-
-        <span
-          class="movie-card__year"
-        >
-          ${year}
-        </span>
-
+      <div class="movie-card__poster-bottom">
+        <span class="movie-card__year"></span>
       </div>
-
     </div>
-
-    <div
-      class="movie-card__content"
-    >
-
-      <div
-        class="movie-card__info"
-      >
-
-        <h3>
-          ${item.title}
-        </h3>
-
-        <div
-          class="movie-card__meta"
-        >
-
-          <span>
-            ${year}
-          </span>
-
-          <span>
-            ${genres}
-          </span>
-
-          <span>
-            ⭐ ${item.rating}
-          </span>
-
-        </div>
-
+    <div class="movie-card__content">
+      <div class="movie-card__info">
+        <h3></h3>
+        <div class="movie-card__meta"></div>
       </div>
-
-      <div
-        class="movie-card__actions"
-      >
-
-        ${
-          item.trailer
-            ? `
-              <button
-                class="trailer-button"
-                data-trailer="${item.trailer}"
-                aria-label="Assistir trailer de ${item.title}"
-              >
-                ▶
-              </button>
-            `
-            : ""
-        }
-
-        <button
-          class="details-button"
-          data-source="tmdb"
-          data-media-type="${mediaType}"
-          data-movie-id="${item.id}"
-          aria-label="Mais informações sobre ${item.title}"
-        >
-          ⓘ
-        </button>
-
-        <button
-          class="favorite-button ${saved ? "is-saved" : ""}"
-          data-source="tmdb"
-          data-media-type="${mediaType}"
-          data-movie-id="${item.id}"
-          aria-label="Minha Lista"
-        >
-          ${saved ? "♥" : "♡"}
-        </button>
-
+      <div class="movie-card__actions">
+        <button class="details-button" data-source="tmdb">ⓘ</button>
+        <button class="favorite-button" data-source="tmdb" aria-label="Minha Lista"></button>
       </div>
-
     </div>
-
-    ${
-      item.trailer
-        ? `
-          <div
-            class="movie-card__trailer"
-          >
-
-            <div
-              class="trailer-preview"
-            >
-
-              <button
-                class="trailer-close"
-                aria-label="Fechar trailer"
-              >
-                ✕
-              </button>
-
-              <iframe
-                src=""
-                title="Trailer de ${item.title}"
-                allow="autoplay; encrypted-media"
-                allowfullscreen
-              ></iframe>
-
-            </div>
-
-          </div>
-        `
-        : ""
-    }
   `;
+
+  article.querySelector(".movie-type-badge").textContent =
+    mediaType === "tv" ? "Série • TMDB" : "Filme • TMDB";
+  article.querySelector(".movie-card__poster").style.background = background;
+  article.querySelector(".movie-rating-badge").textContent = `★ ${item.rating}`;
+  article.querySelector(".movie-card__year").textContent = year;
+  article.querySelector("h3").textContent = item.title;
+  renderTextSpans(article.querySelector(".movie-card__meta"), [
+    year, genres, `⭐ ${item.rating}`
+  ]);
+
+  const detailsButton = article.querySelector(".details-button");
+  detailsButton.setAttribute("aria-label", `Mais informações sobre ${item.title}`);
+  const favoriteButton = article.querySelector(".favorite-button");
+  for (const button of [detailsButton, favoriteButton]) {
+    button.dataset.mediaType = mediaType;
+    button.dataset.movieId = item.id;
+  }
+
+  favoriteButton.classList.toggle("is-saved", saved);
+  favoriteButton.textContent = saved ? "♥" : "♡";
+
+  if (item.trailer) {
+    article.insertAdjacentHTML("beforeend", `
+      <div class="movie-card__trailer">
+        <div class="trailer-preview">
+          <button class="trailer-close" aria-label="Fechar trailer">✕</button>
+          <iframe src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+      </div>
+    `);
+    const trailerButton = document.createElement("button");
+    trailerButton.className = "trailer-button";
+    trailerButton.textContent = "▶";
+    detailsButton.before(trailerButton);
+    trailerButton.dataset.trailer = item.trailer;
+    trailerButton.setAttribute("aria-label", `Assistir trailer de ${item.title}`);
+    article.querySelector("iframe").title = `Trailer de ${item.title}`;
+  }
 
   return article;
 }
@@ -3190,25 +3094,11 @@ function openTmdbDetails(item) {
   ).textContent =
     item.title;
 
-  document.getElementById(
-    "modalMeta"
-  ).innerHTML = `
-    <span>
-      ${getYearFromDate(
-        item.releaseDate
-      )}
-    </span>
-
-    <span>
-      ${getTmdbGenres(
-        item
-      )}
-    </span>
-
-    <span>
-      ⭐ ${item.rating}
-    </span>
-  `;
+  renderTextSpans(document.getElementById("modalMeta"), [
+    getYearFromDate(item.releaseDate),
+    getTmdbGenres(item),
+    `⭐ ${item.rating}`
+  ]);
 
   document.getElementById(
     "modalDescription"
