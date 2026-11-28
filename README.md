@@ -14,6 +14,10 @@ CineAI é uma aplicação web inspirada em plataformas de streaming, desenvolvid
 
 O projeto foi desenvolvido como uma experiência autoral de portfólio, combinando **Front-End, consumo de API, experiência do usuário, lógica em JavaScript e desenvolvimento assistido por Inteligência Artificial**.
 
+## English overview
+
+CineAI is a streaming-inspired portfolio web app built with HTML, CSS, and JavaScript. It uses the TMDB API for catalog exploration and supports search, recommendations, and favorites.
+
 ---
 
 ## 🌐 Demo
