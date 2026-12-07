@@ -2,13 +2,13 @@
 
 **Streaming Experience powered by AI**
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![TMDB](https://img.shields.io/badge/TMDB-01B4E4?style=for-the-badge&logo=themoviedatabase&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
-![AI Assisted](https://img.shields.io/badge/AI-Assisted%20Development-6C63FF?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-brightgreen?style=for-the-badge)
+![HTML5](docs/badges/badge-972b76a1e9b7e801620d.svg)
+![CSS3](docs/badges/badge-fa27712b692b5cdd136f.svg)
+![JavaScript](docs/badges/badge-f374a07cd7593fb1efac.svg)
+![TMDB](docs/badges/badge-5a567639668472168df7.svg)
+![Vercel](docs/badges/badge-9e7909029ec7247c0590.svg)
+![AI Assisted](docs/badges/badge-68b03e39e3bf4f57ee40.svg)
+![Status](docs/badges/badge-6b94e218c15cfc872351.svg)
 
 CineAI é uma aplicação web inspirada em plataformas de streaming, desenvolvida com **HTML, CSS e JavaScript**, com integração à **API do TMDB**, sistema de recomendações, busca dinâmica, favoritos, responsividade, acessibilidade e otimizações de performance.
 
