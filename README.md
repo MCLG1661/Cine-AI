@@ -8,7 +8,7 @@
 ![TMDB](https://img.shields.io/badge/TMDB-01B4E4?style=for-the-badge&logo=themoviedatabase&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
 ![AI Assisted](https://img.shields.io/badge/AI-Assisted%20Development-6C63FF?style=for-the-badge)
-![Status](https://img.shields.io/badge/Status-Concluído-brightgreen?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Conclu%C3%ADdo-brightgreen?style=for-the-badge)
 
 CineAI é uma aplicação web inspirada em plataformas de streaming, desenvolvida com **HTML, CSS e JavaScript**, com integração à **API do TMDB**, sistema de recomendações, busca dinâmica, favoritos, responsividade, acessibilidade e otimizações de performance.
 
